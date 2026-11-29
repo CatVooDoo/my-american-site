@@ -7,7 +7,7 @@ export default function Home() {
       <Header />
 
       {/* Main */}
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
+      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6">
         {/* Hero */}
         <section className="flex flex-col items-center py-24 text-center sm:py-32">
           <div className="relative flex w-full max-w-5xl flex-col items-center">
