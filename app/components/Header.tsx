@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useContactModal } from "./ContactModal";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const { openModal } = useContactModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 0);
@@ -65,12 +67,13 @@ export function Header() {
           >
             Contact
           </Link>
-          <Link
-            href="/get-started"
+          <button
+            type="button"
+            onClick={openModal}
             className="inline-flex h-9 items-center justify-center rounded-md bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
           >
             Book a Call
-          </Link>
+          </button>
         </div>
       </div>
     </header>

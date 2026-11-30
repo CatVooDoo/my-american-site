@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { ContactModalProvider } from "./components/ContactModal";
 import { CookieBanner } from "./components/CookieBanner";
 import "./globals.css";
 
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <ContactModalProvider>{children}</ContactModalProvider>
         <CookieBanner />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-3TWMC247FH"
