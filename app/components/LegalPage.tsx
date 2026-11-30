@@ -1,24 +1,24 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 export interface LegalSection {
   title: string;
-  paragraphs: string[];
-  items?: string[];
+  content: ReactNode;
 }
 
 interface LegalPageProps {
   title: string;
   subtitle: string;
-  lastUpdated: string;
+  effectiveDate: string;
   sections: LegalSection[];
 }
 
 export function LegalPage({
   title,
   subtitle,
-  lastUpdated,
+  effectiveDate,
   sections,
 }: LegalPageProps) {
   return (
@@ -36,11 +36,21 @@ export function LegalPage({
 
         <header className="mt-8 border-b border-black/[.08] pb-8 dark:border-white/[.12]">
           <p className="text-xs font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-            Last updated: {lastUpdated}
+            Effective Date: {effectiveDate}
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-black dark:text-white sm:text-5xl">
             {title}
           </h1>
+          <dl className="mt-4 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <div>
+              <dt className="inline font-semibold">Website: </dt>
+              <dd className="inline"><a href="https://richcorp.online" className="underline underline-offset-4">https://richcorp.online</a></dd>
+            </div>
+            <div>
+              <dt className="inline font-semibold">Contact Email: </dt>
+              <dd className="inline"><a href="mailto:nikitaminaev58@icloud.com" className="underline underline-offset-4">nikitaminaev58@icloud.com</a></dd>
+            </div>
+          </dl>
           <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
             {subtitle}
           </p>
@@ -52,21 +62,9 @@ export function LegalPage({
               <h2 className="text-lg font-semibold tracking-tight text-black dark:text-white">
                 {section.title}
               </h2>
-              {section.paragraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base sm:leading-7"
-                >
-                  {paragraph}
-                </p>
-              ))}
-              {section.items && section.items.length > 0 && (
-                <ul className="list-disc space-y-1.5 pl-5 text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base">
-                  {section.items.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
+              <div className="space-y-3 text-base leading-7 text-zinc-600 dark:text-zinc-400 [&_h3]:pt-3 [&_h3]:font-semibold [&_h3]:text-zinc-950 dark:[&_h3]:text-zinc-50 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5 [&_a]:underline [&_a]:underline-offset-4 [&_code]:break-all [&_code]:text-sm">
+                {section.content}
+              </div>
             </section>
           ))}
         </div>

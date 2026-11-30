@@ -31,7 +31,7 @@ export default function GetStartedPage() {
         {
           title: "Direct Contact",
           description:
-            "Prefer email? Reach us anytime at hello@richcorp.online.",
+            "Prefer email? Reach us anytime at nikitaminaev58@icloud.com.",
         },
       ]}
     />
