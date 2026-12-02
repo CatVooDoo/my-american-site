@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Footer() {
   return (
@@ -55,6 +56,11 @@ export function Footer() {
           >
             Cookie Policy
           </Link>
+          <span
+            aria-hidden="true"
+            className="hidden h-3 w-px bg-black/[.1] dark:bg-white/[.15] sm:inline-block"
+          />
+          <ThemeToggle />
         </div>
       </div>
     </footer>

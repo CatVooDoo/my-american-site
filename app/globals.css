@@ -1,8 +1,29 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
+  /* 3D Rotating Book Cards (nextjs.org/learn style) */
+  --book-color: #e4e4e7;
+  --book-text: #18181b;
+  --book-subtitle: #52525b;
+  --book-pages-bg: #ffffff;
+  --book-pages-edge: #d4d4d8;
+  --book-pages-tint: #f4f4f5;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --book-color: #27272a;
+  --book-text: #fafafa;
+  --book-subtitle: #a1a1aa;
+  --book-pages-bg: #0a0a0a;
+  --book-pages-edge: #3f3f46;
+  --book-pages-tint: #18181b;
 }
 
 @theme inline {
@@ -12,38 +33,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-/* 3D Rotating Book Cards (nextjs.org/learn style) */
-:root {
-  --book-color: #e4e4e7;
-  --book-text: #18181b;
-  --book-subtitle: #52525b;
-  --book-pages-bg: #ffffff;
-  --book-pages-edge: #d4d4d8;
-  --book-pages-tint: #f4f4f5;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --book-color: #27272a;
-    --book-text: #fafafa;
-    --book-subtitle: #a1a1aa;
-    --book-pages-bg: #0a0a0a;
-    --book-pages-edge: #3f3f46;
-    --book-pages-tint: #18181b;
-  }
 }
 
 .bookPerspective {
