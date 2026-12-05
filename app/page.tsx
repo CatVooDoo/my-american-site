@@ -35,7 +35,7 @@ export default function Home() {
                 y="150"
                 textAnchor="middle"
                 stroke="url(#richcorp-stroke)"
-                strokeWidth="4.5"
+                strokeWidth="6"
                 strokeLinejoin="round"
                 paintOrder="stroke"
                 className="fill-white font-sans text-[150px] font-bold tracking-[0.14em] dark:fill-black"
